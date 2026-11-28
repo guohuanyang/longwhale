@@ -15,6 +15,7 @@ public/                   可直接部署的网站
 docs/
   requirements/           当前页面需求
   planning/               待补清单
+  operations/             已上线服务器的部署架构与运维
   reference/              客户 PDF 与 LOGO 原始文件
   archive/                早期需求和原型实施记录
 source/                   未部署的设计源文件、生成原图与历史导出图
@@ -40,7 +41,7 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory public
 - 导航、语言切换、邮箱与 Privacy Policy 弹窗：`public/assets/js/main.js`。
 - 网站图片：`public/assets/img/`。生成原图和未采用版本保存在 `source/`，不要部署它们。
 - 合作伙伴标识：`public/assets/img/partners/`；来源记录在 `source/partners/README.md`。
-- 域名、证书与静态资源缓存：`deploy/nginx-bootstrap.conf`、`deploy/nginx.conf`；部署步骤：[`DEPLOY.md`](DEPLOY.md)。
+- 当前服务器架构、更新命令、Nginx 与证书续期：[`docs/operations/服务器部署架构与运维.md`](docs/operations/服务器部署架构与运维.md)。首次部署参考 [`DEPLOY.md`](DEPLOY.md)；配置文件见 `deploy/nginx.conf`。
 - 香港服务器上线逐项核对：[`docs/planning/香港服务器上线清单.md`](docs/planning/香港服务器上线清单.md)。
 
 当前页面保留 NVOCC 编号 `GD20241202090641`、7 个国内起运口岸、拉美与非洲区域方向，以及三语 Privacy Policy 弹窗。具体目的港清单未加入页面。素材与授权待补项见 [`docs/planning/待补清单.md`](docs/planning/待补清单.md)。
