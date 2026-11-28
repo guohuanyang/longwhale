@@ -1,0 +1,34 @@
+[
+  {
+    "name": "hero-port",
+    "path": "source/generated/originals/hero-port-branded.png",
+    "prompt": "Use case: text-localization / precise-object-edit. Edit the supplied photograph only. Add the exact lowercase text \"long whale\" (l o n g, space, w h a l e) as professional industrial spray-painted/stenciled company lettering on the large brown/red shipping container carried by the foreground white tractor truck in the lower center-right of the image. Do not change the parked container stacks. Make the lettering generously sized, clean, legible, correctly spelled, with realistic perspective and lighting, following the actual surface, ribs or fuselage curvature. Use white lettering on dark cargo containers and deep navy lettering on the white aircraft. Keep all composition, camera framing, objects, lighting, colors, vehicles, background and realism unchanged. Do not add another truck, extra container or floating text, do not overlay a graphic panel. Retain high image resolution and original aspect ratio.",
+    "web": "public/assets/img/generated/hero-port-branded.webp",
+    "width": 1536,
+    "height": 1024
+  },
+  {
+    "name": "about-port",
+    "path": "source/generated/originals/about-port-branded.png",
+    "prompt": "Use case: text-localization / precise-object-edit. Edit the supplied photograph only. Add the exact lowercase text \"long whale\" (l o n g, space, w h a l e) as professional industrial spray-painted/stenciled company lettering on the broad visible side of the single blue container suspended under the crane in the center of the image. Make the lettering generously sized, clean, legible, correctly spelled, with realistic perspective and lighting, following the actual surface, ribs or fuselage curvature. Use white lettering on dark cargo containers and deep navy lettering on the white aircraft. Keep all composition, camera framing, objects, lighting, colors, vehicles, background and realism unchanged. Do not add another truck, extra container or floating text, do not overlay a graphic panel. Retain high image resolution and original aspect ratio.",
+    "web": "public/assets/img/generated/about-port-branded.webp",
+    "width": 1448,
+    "height": 1086
+  },
+  {
+    "name": "service-container",
+    "path": "source/generated/originals/service-container-branded.png",
+    "prompt": "Use case: text-localization / precise-object-edit. Edit the supplied photograph only. Add the exact lowercase text \"long whale\" (l o n g, space, w h a l e) as professional industrial spray-painted/stenciled company lettering on the broad blue corrugated container side on the foreground white tractor truck. Make the lettering generously sized, clean, legible, correctly spelled, with realistic perspective and lighting, following the actual surface, ribs or fuselage curvature. Use white lettering on dark cargo containers and deep navy lettering on the white aircraft. Keep all composition, camera framing, objects, lighting, colors, vehicles, background and realism unchanged. Do not add another truck, extra container or floating text, do not overlay a graphic panel. Retain high image resolution and original aspect ratio.",
+    "web": "public/assets/img/generated/service-container-branded.webp",
+    "width": 1536,
+    "height": 1024
+  },
+  {
+    "name": "service-air",
+    "path": "source/generated/originals/service-air-branded.png",
+    "prompt": "Use case: text-localization / precise-object-edit. Edit the supplied photograph only. Add the exact lowercase text \"long whale\" (l o n g, space, w h a l e) as professional industrial spray-painted/stenciled company lettering on the broad visible white fuselage side of the freighter, behind the cockpit and to the left of the raised nose door. Keep cockpit windows and cargo opening unobscured. Make the lettering generously sized, clean, legible, correctly spelled, with realistic perspective and lighting, following the actual surface, ribs or fuselage curvature. Use white lettering on dark cargo containers and deep navy lettering on the white aircraft. Keep all composition, camera framing, objects, lighting, colors, vehicles, background and realism unchanged. Do not add another truck, extra container or floating text, do not overlay a graphic panel. Retain high image resolution and original aspect ratio.",
+    "web": "public/assets/img/generated/service-air-branded.webp",
+    "width": 1536,
+    "height": 1024
+  }
+]

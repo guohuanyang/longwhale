@@ -1,0 +1,65 @@
+[
+  {
+    "name": "about-port",
+    "path": "source/generated/originals/about-port.png",
+    "prompt": "Use case: photorealistic-natural. Asset type: high-resolution logistics corporate website illustration. Generate ONE standalone photograph, not a collage. A major container terminal operation: red ship-to-shore crane carefully handling a single intermodal container on a sunny clean working quay, realistic structural engineering, blue sea and ordered terminal background. Wide 4:3 editorial composition. Ultra-clear detailed industrial photography, natural daylight, crisp focus across the subject, realistic metal surfaces, restrained navy blue and neutral color palette. Professional credible freight logistics visual. Maximum available native resolution, ideally long edge at least 2048 pixels. No added text, no letters, no logos, no watermark, no LONG WHALE branding. This is a generic illustrative logistics scene, not a documentary photo of a particular company.",
+    "width": 1448,
+    "height": 1086,
+    "web": "source/generated/alternates/about-port.webp",
+    "bytes": 379030
+  },
+  {
+    "name": "service-container",
+    "path": "source/generated/originals/service-container.png",
+    "prompt": "Use case: photorealistic-natural. Asset type: high-resolution logistics corporate website illustration. Generate ONE standalone photograph, not a collage. An unbranded tractor truck hauling a single standard corrugated shipping container out of a modern container yard, full truck and trailer visible, ordered container stacks and gantry cranes behind. Wide landscape 3:2 composition, camera at ground level. Ultra-clear detailed industrial photography, natural daylight, crisp focus across the subject, realistic metal surfaces, restrained navy blue and neutral color palette. Professional credible freight logistics visual. Maximum available native resolution, ideally long edge at least 2048 pixels. No added text, no letters, no logos, no watermark, no LONG WHALE branding. This is a generic illustrative logistics scene, not a documentary photo of a particular company.",
+    "width": 1536,
+    "height": 1024,
+    "web": "source/generated/alternates/service-container.webp",
+    "bytes": 340858
+  },
+  {
+    "name": "service-air",
+    "path": "source/generated/originals/service-air.png",
+    "prompt": "Use case: photorealistic-natural. Asset type: high-resolution logistics corporate website illustration. Generate ONE standalone photograph, not a collage. A large unbranded widebody freighter parked on an airport apron, raised nose cargo door, a cargo loader aligned safely with the opening carrying neatly secured palletized freight. Realistic aircraft geometry and industrial cargo operation, wide landscape 3:2. Ultra-clear detailed industrial photography, natural daylight, crisp focus across the subject, realistic metal surfaces, restrained navy blue and neutral color palette. Professional credible freight logistics visual. Maximum available native resolution, ideally long edge at least 2048 pixels. No added text, no letters, no logos, no watermark, no LONG WHALE branding. This is a generic illustrative logistics scene, not a documentary photo of a particular company.",
+    "width": 1536,
+    "height": 1024,
+    "web": "source/generated/alternates/service-air.webp",
+    "bytes": 327288
+  },
+  {
+    "name": "service-project",
+    "path": "source/generated/originals/service-project.png",
+    "prompt": "Use case: photorealistic-natural. Asset type: high-resolution logistics corporate website illustration. Generate ONE standalone photograph, not a collage. A large yellow construction machine securely lashed on a flat rack container at a working port, visible steel chains and professional securing points, heavy lift crane and cargo ship in background. Plausible equipment proportions, wide landscape 3:2. Ultra-clear detailed industrial photography, natural daylight, crisp focus across the subject, realistic metal surfaces, restrained navy blue and neutral color palette. Professional credible freight logistics visual. Maximum available native resolution, ideally long edge at least 2048 pixels. No added text, no letters, no logos, no watermark, no LONG WHALE branding. This is a generic illustrative logistics scene, not a documentary photo of a particular company.",
+    "width": 1536,
+    "height": 1024,
+    "web": "public/assets/img/generated/service-project.webp",
+    "bytes": 409694
+  },
+  {
+    "name": "service-warehouse",
+    "path": "source/generated/originals/service-warehouse.png",
+    "prompt": "Use case: photorealistic-natural. Asset type: high-resolution logistics corporate website illustration. Generate ONE standalone photograph, not a collage. Interior of a modern logistics warehouse, tall steel pallet racking, organized wrapped pallets and wooden crates, forklift in a clear marked aisle, realistic safety separation and industrial architecture. Wide landscape 3:2. Ultra-clear detailed industrial photography, natural daylight, crisp focus across the subject, realistic metal surfaces, restrained navy blue and neutral color palette. Professional credible freight logistics visual. Maximum available native resolution, ideally long edge at least 2048 pixels. No added text, no letters, no logos, no watermark, no LONG WHALE branding. This is a generic illustrative logistics scene, not a documentary photo of a particular company.",
+    "width": 1536,
+    "height": 1024,
+    "web": "public/assets/img/generated/service-warehouse.webp",
+    "bytes": 447798
+  },
+  {
+    "name": "service-truck",
+    "path": "source/generated/originals/service-truck.png",
+    "prompt": "Use case: photorealistic-natural. Asset type: high-resolution logistics corporate website illustration. Generate ONE standalone photograph, not a collage. Heavy haul tractor and multi-axle lowbed trailer carrying a large industrial machine under a securely tied blue-gray protective tarpaulin on a clean access road near a port. Entire truck in frame, realistic axles, wheels, loads and securing straps. Wide landscape 3:2. Ultra-clear detailed industrial photography, natural daylight, crisp focus across the subject, realistic metal surfaces, restrained navy blue and neutral color palette. Professional credible freight logistics visual. Maximum available native resolution, ideally long edge at least 2048 pixels. No added text, no letters, no logos, no watermark, no LONG WHALE branding. This is a generic illustrative logistics scene, not a documentary photo of a particular company.",
+    "width": 1536,
+    "height": 1024,
+    "web": "public/assets/img/generated/service-truck.webp",
+    "bytes": 405304
+  },
+  {
+    "name": "contact-banner",
+    "path": "source/generated/originals/contact-banner.png",
+    "prompt": "Use case: photorealistic-natural. Asset type: high-resolution logistics corporate website illustration. Generate ONE standalone photograph, not a collage. Wide panoramic industrial logistics scene: heavy haul tractor with lowbed trailer carrying a large securely tarped industrial load, moving along a port access road, cranes in distant background. Truck on the right half, calmer road and blue sky on the left for white webpage text overlay. Panoramic landscape 16:9. Ultra-clear detailed industrial photography, natural daylight, crisp focus across the subject, realistic metal surfaces, restrained navy blue and neutral color palette. Professional credible freight logistics visual. Maximum available native resolution, ideally long edge at least 2048 pixels. No added text, no letters, no logos, no watermark, no LONG WHALE branding. This is a generic illustrative logistics scene, not a documentary photo of a particular company.",
+    "width": 1672,
+    "height": 941,
+    "web": "public/assets/img/generated/contact-banner.webp",
+    "bytes": 275788
+  }
+]
