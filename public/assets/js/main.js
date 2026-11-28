@@ -3,15 +3,6 @@
 
   document.documentElement.classList.add('js');
 
-  var path = window.location.pathname;
-  var isRoot = path === '/' || (path.endsWith('/index.html') && !/\/(zh|en|es)\/index\.html$/.test(path));
-  if (isRoot && document.documentElement.hasAttribute('data-static-root')) {
-    var language = (navigator.language || '').toLowerCase();
-    var target = language.indexOf('zh') === 0 ? '/zh/' : language.indexOf('es') === 0 ? '/es/' : '/en/';
-    window.location.replace(target + window.location.hash);
-    return;
-  }
-
   function initPage() {
     var header = document.querySelector('.site-header');
     var menuToggle = document.querySelector('[data-menu-toggle]');

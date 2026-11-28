@@ -82,6 +82,20 @@ sudo systemctl reload nginx
 
 随后重新测试 IP 和带域名 `Host` 的公网请求。若带域名 `Host` 的请求仍返回空响应（`curl: (52)`），需要查看上面 `nginx -T` 的实际 `server_name`、`return 444` 和其他监听 80 的站点；**先解决这个问题再切换 DNS**。完成域名解析并启用 HTTPS 后，可从 HTTP 配置中移除临时 IP，或按需要保留 HTTP → HTTPS 跳转。
 
+### 根路径默认进入中文版
+
+仓库当前的 `deploy/nginx-bootstrap.conf` 对 `/` 直接返回 `302` 跳转到 `/zh/`，不会先显示占位页。更新到包含这项配置的 Git 版本后，在服务器执行：
+
+```bash
+LONGWHALE_REPO_DIR="/实际路径/长鲸官网仓库"
+sudo install -m 644 "$LONGWHALE_REPO_DIR/deploy/nginx-bootstrap.conf" /etc/nginx/sites-available/longwhale
+sudo nginx -t && sudo systemctl reload nginx
+curl -I -H 'Host: 47.239.85.100' http://127.0.0.1/
+curl -I -H 'Host: 47.239.85.100' http://127.0.0.1/zh/
+```
+
+第一条请求应返回 `302`，`Location` 指向同一 IP 的 `/zh/`；第二条应返回 `200`。若服务器 Git 仓库尚未包含此修改，也可先编辑 `/etc/nginx/sites-available/longwhale`，在现有 `location /` 前加入 `location = / { return 302 /zh/; }`，通过 `sudo nginx -t` 后再 reload。静态 `public/index.html` 也固定跳转中文版，供不用 Nginx 的本地预览使用。
+
 ## 第 3 步：在阿里云配置网站 DNS，保留企业邮箱
 
 在实际承担权威解析的 DNS 控制台操作。若权威 DNS 在阿里云，进入 [云解析 DNS → 公网权威解析](https://dnsnext.console.aliyun.com/)，打开 `longwhalegz.com` 的“解析设置”并添加：
