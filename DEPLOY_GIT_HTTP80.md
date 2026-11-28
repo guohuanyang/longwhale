@@ -1,13 +1,13 @@
 # 服务器已拉取 Git 仓库：先用 HTTP 80 端口上线
 
-适用范围：仓库已经克隆到香港服务器；网站为纯静态文件，Nginx 只发布仓库的 `public/` 内容。以下命令以 Ubuntu/Debian 为例，在**服务器终端**执行。本文是操作说明，尚未在真实服务器执行；先把示例仓库路径、公网 IP、登录用户替换成实际值。现阶段不需要证书，也不要启用 443 或 HTTPS 强制跳转。
+适用范围：仓库已经克隆到香港服务器；网站为纯静态文件，Nginx 只发布仓库的 `public/` 内容。以下命令以 Ubuntu/Debian 为例，在**服务器终端**执行。HTTP 首次部署部分作为初始安装参考；截至 2026-11-28，服务器已完成 Let’s Encrypt HTTPS 部署，当前状态见第 4 步。
 
 ## 上线顺序
 
 1. 确认服务器上的仓库路径、Git 版本和公网 IP。
 2. 将仓库的 `public/` 内容发布到 `/var/www/longwhale/`，安装 Nginx 并启用 80 端口配置。
 3. 用公网 IP 和 `Host` 请求头验证页面，再在阿里云 DNS 添加网站 A 记录，验证域名访问。
-4. 以后取得覆盖 `longwhalegz.com` 与 `www.longwhalegz.com` 的阿里云证书，再启用 HTTPS。
+4. 配置 DNS 后启用 HTTPS；当前服务器已完成 Let’s Encrypt + Certbot 证书签发和 Nginx 部署。
 
 站点域名在现有页面和 Nginx 配置中写为 `longwhalegz.com`、`www.longwhalegz.com`。若实际域名不是这两个，必须先修改 `deploy/` 配置以及 `public/` 中的 canonical、hreflang、sitemap、robots 和社交分享地址。
 
@@ -122,33 +122,55 @@ curl -I http://longwhalegz.com/zh/
 
 两条 A 记录应指向服务器公网 IP；MX 和现有邮箱 TXT 记录应仍在；两个 HTTP 页面应返回 `200`。DNS 修改会受 TTL 和各地缓存影响，阿里云提供的[拨测工具](https://boce.aliyun.com/)可从不同地点核对解析。完成后再人工收、发一封测试邮件，确认网站解析没有影响邮箱。
 
-当前页面的 canonical 与 sitemap 已指向 HTTPS。80 端口阶段适合先做可访问性验收；正式对外推广前应完成下一步证书配置。
+当前页面的 canonical 与 sitemap 指向 HTTPS。服务器已启用 HTTP → HTTPS 跳转；若仍需排查 DNS 或证书，可按下方 HTTPS 完成记录复查。
 
-## 第 4 步：后续从阿里云申请证书
+## 第 4 步：启用 HTTPS（服务器已完成）
 
-**这一节等 HTTP 上线稳定后再做，当前不要执行 HTTPS Nginx 配置。**网站同时使用根域与 `www`，HTTPS 证书必须覆盖两个名称；仅有 `www` 证书时，浏览器打开 `https://longwhalegz.com/` 仍会报域名不匹配。阿里云[证书安装说明](https://help.aliyun.com/zh/ssl-certificate/install-ssl-certificates-on-nginx-servers-or-tengine-servers)明确了证书域名匹配要求。
+截至 2026-11-28，香港服务器已使用 Let’s Encrypt + Certbot 为 `www.longwhalegz.com` 和 `longwhalegz.com` 签发一张 ECDSA 证书，并切换到 `deploy/nginx.conf` 配置。以下是根据服务器操作日志记录的状态：
 
-1. 登录[阿里云数字证书管理服务](https://yundunnext.console.aliyun.com/)，进入“证书管理 → SSL 证书管理”，先查看公司账号是否已经有可用证书。
-2. 若使用“个人测试证书（原免费证书）”，分别为 `www.longwhalegz.com` 和 `longwhalegz.com` 申请**两张单域名证书**；该类型不支持一张证书同时覆盖两个域名。也可购买一张同时包含两域名的正式多域名证书。免费额度、费用和有效期以申请时控制台为准；阿里云当前[计费说明](https://help.aliyun.com/zh/ssl-certificate/product-overview/billing-overview)列出免费版为 3 个月订阅、单域名证书。
-3. 按控制台填写域名和联系人并提交审核。证书账号与阿里云 DNS 账号一致时可使用自动 DNS 验证；不同账号时按控制台给出的 TXT/CNAME 值做手动 DNS 验证。**验证记录只用于证书所有权验证，不应替换网站 A 记录或邮箱记录。**参见[阿里云证书申请流程](https://help.aliyun.com/zh/ssl-certificate/apply-for-a-certificate)。
-4. 两张证书都签发后，分别下载 **Nginx 格式**压缩包。解压可得到 `.pem` 证书和 `.key` 私钥；若申请时自行提交 CSR，私钥可能需要从当初生成 CSR 的地方取得。参见[阿里云 Nginx 安装说明](https://help.aliyun.com/zh/ssl-certificate/install-ssl-certificates-on-nginx-servers-or-tengine-servers)。
-5. 在本机将解压得到的两组文件分别命名为 `longwhalegz.com.pem/.key` 与 `www.longwhalegz.com.pem/.key`，上传到服务器临时目录，再放到 `/etc/nginx/ssl/longwhale/`。例如在本机执行 `scp longwhalegz.com.pem longwhalegz.com.key www.longwhalegz.com.pem www.longwhalegz.com.key 登录用户@服务器公网IP:/tmp/`，然后在服务器执行：
+- 服务器仓库目录：`/root/projects/longwhale`。
+- Certbot：Snap 安装，版本 `5.10.0`；命令链接为 `/usr/local/bin/certbot`。
+- 证书名称：`www.longwhalegz.com`；SAN 包含 `www.longwhalegz.com`、`longwhalegz.com`。
+- 证书路径：`/etc/letsencrypt/live/www.longwhalegz.com/fullchain.pem`；私钥路径：`/etc/letsencrypt/live/www.longwhalegz.com/privkey.pem`。
+- 日志所示证书到期时间：`2027-02-26 10:58:05 UTC`。续期后应重新运行 `sudo certbot certificates` 查看更新后的期限。
+- 已执行 `sudo nginx -t` 成功并 reload Nginx；已放行 UFW 的 TCP 443。
+- 日志验证：`https://www.longwhalegz.com/zh/` 返回 `200`；根域 HTTPS 及 HTTP `www` 的 `/zh/` 请求返回 `301` 并跳转至 `https://www.longwhalegz.com/zh/`。
+- `sudo certbot renew --dry-run` 模拟续期成功。
+- 补充日志最初确认存在两套 Certbot：Snap timer 每天 `08:01`、`22:13` 触发；系统级 `/usr/lib/systemd/system/certbot.timer` 每天 `00:00`、`12:00` 触发并带最多 12 小时随机延迟。`certbot.service` 的 `ExecStart=/usr/bin/certbot -q renew --no-random-sleep-on-renew`，所以系统级 timer 调用系统包版；交互命令 `/usr/local/bin/certbot` 指向 Snap 命令入口（`readlink -f` 显示 `/usr/lib/snapd/snapd`）。后续日志确认已执行 `sudo systemctl disable --now certbot.timer`，系统级 timer 已停用，只剩 `snap.certbot.renew.timer`；之后再次运行 `sudo certbot renew --dry-run` 成功。当前自动续期使用 Snap 版。
+- HTTPS 公网 curl 成功，说明当时外部访问 443 可达；日志未单独记录阿里云安全组规则，建议在控制台确认入方向 TCP 443 规则仍保留。
 
-   ```bash
-   sudo install -d -o root -g root -m 700 /etc/nginx/ssl/longwhale
-   sudo install -o root -g root -m 644 /tmp/longwhalegz.com.pem /etc/nginx/ssl/longwhale/longwhalegz.com.pem
-   sudo install -o root -g root -m 600 /tmp/longwhalegz.com.key /etc/nginx/ssl/longwhale/longwhalegz.com.key
-   sudo install -o root -g root -m 644 /tmp/www.longwhalegz.com.pem /etc/nginx/ssl/longwhale/www.longwhalegz.com.pem
-   sudo install -o root -g root -m 600 /tmp/www.longwhalegz.com.key /etc/nginx/ssl/longwhale/www.longwhalegz.com.key
-   ```
+复查命令：
 
-   文件路径对应 `deploy/nginx-aliyun.conf`。确认文件安装成功后，删除服务器 `/tmp/` 中的证书和私钥临时副本。**私钥不要放进 Git 仓库或 `/var/www/longwhale/`。**
-6. 用 `openssl x509 -in 证书文件.pem -noout -dates -ext subjectAltName` 分别检查域名和到期日。确认无误后开放 TCP 443，执行 `sudo cp /etc/nginx/sites-available/longwhale /etc/nginx/sites-available/longwhale.http80.bak` 备份当前配置，再执行 `sudo install -m 644 "$LONGWHALE_REPO_DIR/deploy/nginx-aliyun.conf" /etc/nginx/sites-available/longwhale`。运行 `sudo nginx -t`，通过后才 `sudo systemctl reload nginx`。
-7. 验证 `https://www.longwhalegz.com/zh/`、`/en/`、`/es/`，以及根域 HTTPS 跳转；再验证 HTTP 自动跳转 HTTPS。记录两张证书到期日和负责人。手动下载的证书**不会因为控制台续签就自动更新服务器文件**；到期前需重新下载、替换并重载 Nginx，除非另行配置了阿里云提供的自动部署服务。
+```bash
+sudo certbot certificates
+sudo certbot renew --dry-run
+systemctl list-timers --all | grep -i certbot
+systemctl cat certbot.timer
+systemctl cat snap.certbot.renew.timer
+sudo ufw status verbose
+```
 
-如果 HTTPS 配置测试失败，先用 `sudo cp /etc/nginx/sites-available/longwhale.http80.bak /etc/nginx/sites-available/longwhale` 恢复 80 端口配置，再运行 `sudo nginx -t`，通过后执行 `sudo systemctl reload nginx`。
+服务器日志已确认系统级 timer 调用 `/usr/bin/certbot`，而安装和交互使用的是 Snap 版。已停用系统包版 timer，保留 Snap 自动续期。若需复核或恢复：
 
-若购买的是一张同时覆盖两个域名的证书，可在 `deploy/nginx-aliyun.conf` 的两个 443 `server` 块中使用同一组 `.pem/.key` 路径。现有 `deploy/nginx.conf` 使用的是 **Certbot / Let's Encrypt 路径**，不能直接拿来加载阿里云下载的证书。
+```bash
+sudo systemctl disable --now certbot.timer
+systemctl list-timers --all | grep -i certbot
+sudo certbot renew --dry-run
+```
+
+确认列表只剩 `snap.certbot.renew.timer` 且续期演练成功。若要恢复系统级 timer，可运行 `sudo systemctl enable --now certbot.timer`。
+
+证书私钥仅存放在服务器的 `/etc/letsencrypt/` 目录，不要复制进 Git 仓库或网站公开目录。邮箱地址、账户凭据等不写入此部署文档。
+
+若需重新部署，请先备份当前 Nginx 配置：
+
+```bash
+sudo cp -a /etc/nginx/sites-available/longwhale \
+  /etc/nginx/sites-available/longwhale.https.bak.$(date +%Y%m%d%H%M%S)
+cd /root/projects/longwhale
+sudo install -m 644 deploy/nginx.conf /etc/nginx/sites-available/longwhale
+sudo nginx -t && sudo systemctl reload nginx
+```
 
 ## 以后更新网站
 
