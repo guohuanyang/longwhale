@@ -52,6 +52,36 @@ curl -I -H 'Host: www.longwhalegz.com' http://127.0.0.1/es/
 
 三项应返回 `200`。再从服务器以外的网络执行 `curl -I --resolve www.longwhalegz.com:80:服务器公网IP http://www.longwhalegz.com/zh/`；如果同机 `200` 而外网不通，优先检查安全组和主机防火墙。`--resolve` 只用于 DNS 生效前的测试，正式入口仍是域名。
 
+### 暂时直接通过公网 IP 访问
+
+当前仓库的 `deploy/nginx-bootstrap.conf` 已临时把 `47.239.85.100` 加进 `server_name`，因此无需等待 DNS 即可按 IP 访问。若服务器尚未拉到这个配置，可以先在**服务器**直接修改现有的运行配置；这一步不依赖 Git 推送：
+
+```bash
+sudo cp /etc/nginx/sites-available/longwhale /etc/nginx/sites-available/longwhale.before-ip.bak
+sudo sed -i 's/server_name longwhalegz.com www.longwhalegz.com;/server_name longwhalegz.com www.longwhalegz.com 47.239.85.100;/' /etc/nginx/sites-available/longwhale
+sudo nginx -t && sudo systemctl reload nginx
+curl -I -H 'Host: 47.239.85.100' http://127.0.0.1/zh/
+```
+
+先确认 `sudo nginx -T 2>&1 | grep -F 'server_name longwhalegz.com www.longwhalegz.com 47.239.85.100;'` 能找到生效配置。再从服务器以外的电脑访问 `http://47.239.85.100/zh/`，预期返回 `200`。当前公网 IP 的 `/` 显示 Nginx 欢迎页、`/zh/` 返回 404，说明 IP 请求仍落在默认站点；如果修改配置后仍如此，应核对当前启用的配置和站点文件：
+
+```bash
+sudo ls -l /etc/nginx/sites-enabled/
+sudo nginx -T 2>&1 | grep -E 'configuration file|listen 80|server_name|root |return 444'
+ls -l /var/www/longwhale/zh/index.html
+curl -I -H 'Host: www.longwhalegz.com' http://127.0.0.1/zh/
+```
+
+若 `sites-enabled/default` **确实只是 Nginx 欢迎页且不承载别的业务**，可停用它，再检查并重载：
+
+```bash
+sudo unlink /etc/nginx/sites-enabled/default
+sudo nginx -t
+sudo systemctl reload nginx
+```
+
+随后重新测试 IP 和带域名 `Host` 的公网请求。若带域名 `Host` 的请求仍返回空响应（`curl: (52)`），需要查看上面 `nginx -T` 的实际 `server_name`、`return 444` 和其他监听 80 的站点；**先解决这个问题再切换 DNS**。完成域名解析并启用 HTTPS 后，可从 HTTP 配置中移除临时 IP，或按需要保留 HTTP → HTTPS 跳转。
+
 ## 第 3 步：在阿里云配置网站 DNS，保留企业邮箱
 
 在实际承担权威解析的 DNS 控制台操作。若权威 DNS 在阿里云，进入 [云解析 DNS → 公网权威解析](https://dnsnext.console.aliyun.com/)，打开 `longwhalegz.com` 的“解析设置”并添加：
