@@ -84,19 +84,19 @@ sudo systemctl reload nginx
 
 随后重新测试 IP 和带域名 `Host` 的公网请求。若带域名 `Host` 的请求仍返回空响应（`curl: (52)`），需要查看上面 `nginx -T` 的实际 `server_name`、`return 444` 和其他监听 80 的站点；**先解决这个问题再切换 DNS**。完成域名解析并启用 HTTPS 后，可从 HTTP 配置中移除临时 IP，或按需要保留 HTTP → HTTPS 跳转。
 
-### 根路径默认进入中文版
+### 根路径按用户语言进入页面
 
-仓库当前的 `deploy/nginx-bootstrap.conf` 对 `/` 直接返回 `302` 跳转到 `/zh/`，不会先显示占位页。更新到包含这项配置的 Git 版本后，在服务器执行：
+仓库当前的 Nginx 配置对 `/` 返回 `302`，优先使用语言下拉框保存的 `longwhale_lang` Cookie，其次读取浏览器 `Accept-Language`；支持中文、英文和西班牙语，无法识别时进入英文。更新到包含这项配置的 Git 版本后，在服务器执行：
 
 ```bash
 LONGWHALE_REPO_DIR="/实际路径/长鲸官网仓库"
 sudo install -m 644 "$LONGWHALE_REPO_DIR/deploy/nginx-bootstrap.conf" /etc/nginx/sites-available/longwhale
 sudo nginx -t && sudo systemctl reload nginx
-curl -I -H 'Host: 47.239.85.100' http://127.0.0.1/
+curl -I -H 'Host: 47.239.85.100' -H 'Accept-Language: zh-CN' http://127.0.0.1/
 curl -I -H 'Host: 47.239.85.100' http://127.0.0.1/zh/
 ```
 
-第一条请求应返回 `302`，`Location` 指向同一 IP 的 `/zh/`；第二条应返回 `200`。若服务器 Git 仓库尚未包含此修改，也可先编辑 `/etc/nginx/sites-available/longwhale`，在现有 `location /` 前加入 `location = / { return 302 /zh/; }`，通过 `sudo nginx -t` 后再 reload。静态 `public/index.html` 也固定跳转中文版，供不用 Nginx 的本地预览使用。
+第一条请求应返回 `302`，`Location` 为 `/zh/`；第二条应返回 `200`。改动同时包含 `map` 和根路径规则，应安装完整的仓库配置，不要只手工复制 `location`。静态 `public/index.html` 使用同样的浏览器语言判断，并以英文兜底，供不用 Nginx 的本地预览使用。
 
 ## 第 3 步：在阿里云配置网站 DNS，保留企业邮箱
 

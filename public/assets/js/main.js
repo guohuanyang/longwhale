@@ -50,6 +50,12 @@
       });
       links.forEach(function (link) {
         link.addEventListener('click', function () {
+          var languageMatch = new URL(link.getAttribute('href'), window.location.href).pathname.match(/^\/(zh|en|es)\//);
+          if (languageMatch) {
+            document.cookie = 'longwhale_lang=' + languageMatch[1]
+              + '; Path=/; Max-Age=31536000; SameSite=Lax'
+              + (window.location.protocol === 'https:' ? '; Secure' : '');
+          }
           link.href = link.getAttribute('href').split('#')[0] + window.location.hash;
         });
       });

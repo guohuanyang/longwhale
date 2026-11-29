@@ -6,7 +6,7 @@
 
 ```text
 public/                   可直接部署的网站
-  index.html              根路径默认进入中文版
+  index.html              根路径按语言偏好跳转，英文兜底
   zh/ en/ es/             三语页面
   assets/css/             公共样式
   assets/js/              语言切换、导航、邮箱与弹窗

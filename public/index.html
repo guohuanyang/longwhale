@@ -1,15 +1,23 @@
 <!doctype html>
-<html lang="zh">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <meta http-equiv="refresh" content="0; url=./zh/">
+  <noscript><meta http-equiv="refresh" content="0; url=./en/"></noscript>
   <title>长鲸国际物流</title>
   <style>html,body{margin:0;min-height:100%;background:#0b1f38;color:#fff;font:16px/1.6 system-ui,sans-serif}a{color:inherit}</style>
-  <script>window.location.replace('./zh/' + window.location.search + window.location.hash);</script>
+  <script>
+    (function () {
+      var supported = { zh: true, en: true, es: true };
+      var cookieMatch = document.cookie.match(/(?:^|;\s*)longwhale_lang=(zh|en|es)(?:;|$)/);
+      var browserLanguage = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase().split('-')[0];
+      var language = cookieMatch ? cookieMatch[1] : (supported[browserLanguage] ? browserLanguage : 'en');
+      window.location.replace('./' + language + '/' + window.location.search + window.location.hash);
+    }());
+  </script>
 </head>
 <body>
-  <main><a href="./zh/">进入中文版</a></main>
+  <main><a href="./en/">Continue in English</a></main>
 </body>
 </html>
