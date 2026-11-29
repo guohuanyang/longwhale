@@ -3,6 +3,18 @@
 
   document.documentElement.classList.add('js');
 
+  function languageFromPath(pathname) {
+    var match = pathname.match(/^\/(zh|en|es)\//);
+    return match ? match[1] : '';
+  }
+
+  function saveLanguagePreference(language) {
+    if (!/^(zh|en|es)$/.test(language)) return;
+    document.cookie = 'longwhale_lang=' + language
+      + '; Path=/; Max-Age=31536000; SameSite=Lax'
+      + (window.location.protocol === 'https:' ? '; Secure' : '');
+  }
+
   function initPage() {
     var header = document.querySelector('.site-header');
     var menuToggle = document.querySelector('[data-menu-toggle]');
@@ -11,6 +23,19 @@
     document.querySelectorAll('[data-current-year]').forEach(function (el) {
       el.textContent = String(new Date().getFullYear());
     });
+
+    var currentLanguage = languageFromPath(window.location.pathname);
+    if (currentLanguage && document.referrer) {
+      try {
+        var referrer = new URL(document.referrer);
+        var referrerLanguage = languageFromPath(referrer.pathname);
+        if (referrer.origin === window.location.origin && referrerLanguage && referrerLanguage !== currentLanguage) {
+          saveLanguagePreference(currentLanguage);
+        }
+      } catch (error) {
+        // Ignore malformed or unavailable referrer values.
+      }
+    }
 
     document.querySelectorAll('[data-language-menu]').forEach(function (menu) {
       var trigger = menu.querySelector('[data-language-trigger]');
@@ -50,12 +75,8 @@
       });
       links.forEach(function (link) {
         link.addEventListener('click', function () {
-          var languageMatch = new URL(link.getAttribute('href'), window.location.href).pathname.match(/^\/(zh|en|es)\//);
-          if (languageMatch) {
-            document.cookie = 'longwhale_lang=' + languageMatch[1]
-              + '; Path=/; Max-Age=31536000; SameSite=Lax'
-              + (window.location.protocol === 'https:' ? '; Secure' : '');
-          }
+          var targetLanguage = languageFromPath(new URL(link.getAttribute('href'), window.location.href).pathname);
+          saveLanguagePreference(targetLanguage);
           link.href = link.getAttribute('href').split('#')[0] + window.location.hash;
         });
       });
